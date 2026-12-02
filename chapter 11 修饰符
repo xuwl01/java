@@ -1,0 +1,10 @@
+static 关键词
+
+final 关键词
+
+访问权限修饰符
+修饰符	   本类	同包	不同包子类	不同包普通类
+public	  √	   √	   √	         √
+protected	√	   √	   √	         ×
+默认权限	  √	   √	   ×	         ×
+private	  √	   ×	   ×	         ×
