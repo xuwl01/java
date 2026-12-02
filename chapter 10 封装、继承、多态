@@ -2,3 +2,60 @@
 继承：继承允许一个类（子类）基于另一个类（父类）创建，自动获得父类非私有属性和方法。
 多态：多态指同一操作作用于不同对象时产生不同执行结果，调用方只依赖抽象类型。
 
+方法重载(overload)和方法重写(override)
+例如设计一个查询员工的方法：
+
+public class EmployeeService {
+
+    public void query(int id) {
+        System.out.println("根据编号查询");
+    }
+
+    public void query(String name) {
+        System.out.println("根据姓名查询");
+    }
+
+    public void query(int id, String name) {
+        System.out.println("根据编号和姓名查询");
+    }
+}
+方法名称都叫 query，但参数列表不同。
+
+EmployeeService service = new EmployeeService();
+service.query(1001);
+service.query("张三");
+service.query(1001, "张三");
+
+编译器根据传入的参数选择对应的方法。
+注意：仅仅修改返回值类型，不能构成方法重载。
+
+重写（Override）
+子类对父类继承而来的实例方法重新实现。
+
+class Animal {
+
+    public void speak() {
+        System.out.println("动物发出声音");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    public void speak() {
+        System.out.println("汪汪");
+    }
+}
+@Override 是一个注解，用于让编译器检查当前方法是否正确重写了父类或接口的方法。
+
+抽象类
+public abstract class
+抽象类可以拥有构造方法、成员变量、普通方法和抽象方法。因此，它既可以定义共同规则，也可以复用共同实现。
+
+接口 interface
+接口主要用于定义一套行为契约。
+
+
+
+
+
